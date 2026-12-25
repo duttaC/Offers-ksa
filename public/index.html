@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeddah Deals · عروض جدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#discover" class="brand" id="brandLink">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M20.59 13.41L13.42 20.58C12.64 21.36 11.37 21.36 10.59 20.58L2 12V2H12L20.59 10.59C21.37 11.37 21.37 12.63 20.59 13.41Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="7" cy="7" r="1.8" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong data-i18n="brandName">Jeddah Deals</strong>
+            <small id="freshnessText">Jeddah · Live Offers</small>
+          </span>
+        </a>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input id="globalSearch" type="search" placeholder="Search restaurants, cafés, clinics, salons, or deals..." />
+        </div>
+
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#discover" data-tab="discover" class="nav-link active" data-i18n="navDiscover">Discover</a>
+          <a href="#merchants" data-tab="merchants" class="nav-link" data-i18n="navMerchants">Merchants</a>
+          <a href="#map" data-tab="map" class="nav-link" data-i18n="navMap">Map</a>
+          <a href="#saved" data-tab="saved" class="nav-link" data-i18n="navSaved">Saved</a>
+          <a href="#submit" data-tab="submit" class="nav-link" data-i18n="navSubmit">+ Submit</a>
+          <a href="#admin" data-tab="admin" class="nav-link nav-admin" data-i18n="navAdmin">Ops</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">◐</button>
+          <button id="langToggle" class="lang-btn">عربي</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="appMain" class="container"></main>
+
+    <!-- Mobile Filter Drawer -->
+    <div id="filterDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="drawer-panel" id="filterDrawerContent"></div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <a href="#discover" data-tab="discover" class="bnav-item active">
+        <span class="bnav-icon">⌂</span><span data-i18n="navDiscover">Discover</span>
+      </a>
+      <a href="#merchants" data-tab="merchants" class="bnav-item">
+        <span class="bnav-icon">▤</span><span data-i18n="navMerchants">Merchants</span>
+      </a>
+      <a href="#map" data-tab="map" class="bnav-item">
+        <span class="bnav-icon">◎</span><span data-i18n="navMap">Map</span>
+      </a>
+      <a href="#saved" data-tab="saved" class="bnav-item">
+        <span class="bnav-icon">♡</span><span data-i18n="navSaved">Saved</span>
+      </a>
+      <a href="#admin" data-tab="admin" class="bnav-item">
+        <span class="bnav-icon">⚙</span><span data-i18n="navAdmin">Ops</span>
+      </a>
+    </nav>
+
+    <!-- Offer Detail Modal -->
+    <div id="offerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet" id="offerModalContent"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="./app.js?v=4"></script>
+  </body>
+</html>

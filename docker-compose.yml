@@ -1,0 +1,23 @@
+services:
+  ksa_offers_app:
+    build: .
+    container_name: ksa_offers_app
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - SERVER_PORT=3080
+      - ENABLE_INTERNAL_CRON=true
+      - CRON_HOURS_AST=4,12
+      - TZ=Asia/Riyadh
+    volumes:
+      - ./data:/app/data
+    networks:
+      - default
+      - caddy_net
+
+networks:
+  caddy_net:
+    external: true
+    name: telegram-connector_default

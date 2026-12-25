@@ -1,0 +1,16 @@
+{
+  "name": "jeddah-deals",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous daily Jeddah food & service offers aggregator with multimodal image extraction and bilingual EN/AR RTL web app.",
+  "scripts": {
+    "start": "node server.mjs",
+    "pipeline": "node pipeline/run-daily.mjs",
+    "pipeline:fast": "node pipeline/run-daily.mjs --skip-websites",
+    "schedule": "powershell -ExecutionPolicy Bypass -File scripts/register-daily-job.ps1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
